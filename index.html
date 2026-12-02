@@ -21,8 +21,33 @@
         .subtitle {
             font-size: 20px;
             color: #34495e;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             font-weight: bold;
+        }
+
+        /* Auto-scrolling Slideshow */
+        .slideshow-container {
+            max-width: 95%;
+            margin: 0 auto 30px auto;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .slideshow-container img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: contain; /* Keeps full image visible without cropping */
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .slide-caption {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
         }
 
         /* Container for the vertical list of books */
@@ -67,26 +92,19 @@
             border: none;
             display: block;
         }
-
-        /* The "Coming Soon" non-clickable banner */
-        .coming-soon {
-            background-color: #7f8c8d; /* Muted gray to show it's inactive */
-            color: white;
-            padding: 20px;
-            font-size: 22px;
-            font-weight: bold;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            cursor: default; /* Normal mouse pointer instead of a clicking hand */
-        }
     </style>
 </head>
 <body>
 
     <h1>Welcome to Ayya's space of Spirituality</h1>
     <p class="subtitle">ஐயாவின் ஆன்மீக வெளிக்கு நல்வரவு</p>
-    
+
+    <!-- Auto-Scrolling Photo Gallery -->
+    <div class="slideshow-container">
+        <img id="gallery-slide" src="Photo1.jpeg" alt="Gallery Image">
+        <div id="slide-counter" class="slide-caption">Image 1 of 50</div>
+    </div>
+
     <div class="book-list">
         
         <details>
@@ -98,20 +116,43 @@
             <summary>📖 2-AALAYA VAZHIPATIN MUDIVU</summary>
             <iframe src="https://docs.google.com/viewer?url=https://vigneshgv92-design.github.io/Sivalingam-ayya/Book2.pdf&embedded=true"></iframe>
         </details>
-           <details>
+
+        <details>
             <summary>📖 3-Thirukuralin Mei Vilakkam</summary>
             <iframe src="https://docs.google.com/viewer?url=https://vigneshgv92-design.github.io/Sivalingam-ayya/Book3.pdf&embedded=true"></iframe>
         </details>
-           <details>
+
+        <details>
             <summary>📖 4-AANMA BOTHAM 1</summary>
             <iframe src="https://docs.google.com/viewer?url=https://vigneshgv92-design.github.io/Sivalingam-ayya/Book5.pdf&embedded=true"></iframe>
         </details>
-           <details>
+
+        <details>
             <summary>📖 5-AANMA BOTHAM 2</summary>
             <iframe src="https://docs.google.com/viewer?url=https://vigneshgv92-design.github.io/Sivalingam-ayya/Book4.pdf&embedded=true"></iframe>
         </details>
 
     </div>
+
+    <script>
+        const totalImages = 41; // Update this number if you uploaded fewer than 41 photos
+        const fileExtension = ".jpeg";
+        let currentImage = 1;
+
+        const slideImg = document.getElementById("gallery-slide");
+        const slideCounter = document.getElementById("slide-counter");
+
+        slideCounter.textContent = "Image 1 of " + totalImages;
+
+        setInterval(() => {
+            currentImage++;
+            if (currentImage > totalImages) {
+                currentImage = 1;
+            }
+            slideImg.src = "Photo" + currentImage + fileExtension;
+            slideCounter.textContent = "Image " + currentImage + " of " + totalImages;
+        }, 3000); // Changes image every 3 seconds
+    </script>
 
 </body>
 </html>
